@@ -53,3 +53,5 @@ details[open] > summary::before { content: '– '; }
 
 #allow[hidden] { display: none; }
 #allow { border-color: var(--rose); color: var(--ox); }
+
+#gBtn { display: none !important; }
