@@ -40,20 +40,20 @@ cfg = ("// Project configuration. The URL and anon key are PUBLIC by design (Row
        "// NEVER put the service_role / secret key here.\n"
        f"export const CONFIG = {{\n  supabaseUrl: '{url}',\n  supabaseAnonKey: '{key}',\n}};\n")
 for p in ('web/config.js', 'extension/config.js'):
-    (root / p).write_text(cfg); print('wrote', p)
+    (root / p).write_text(cfg, encoding='utf-8'); print('wrote', p)
 
 if a.site:
     site = a.site.strip().rstrip('/')
     if not site.startswith('https://'): sys.exit('--site must start with https://')
-    cp = root / 'extension/capture.js'; t = cp.read_text()
+    cp = root / 'extension/capture.js'; t = cp.read_text(encoding='utf-8')
     t2 = re.sub(r"const DEFAULT_ARCHIVE = '[^']*';[^\n]*", f"const DEFAULT_ARCHIVE = '{site}';", t, count=1)
     if t2 == t: sys.exit('could not find DEFAULT_ARCHIVE in extension/capture.js')
-    cp.write_text(t2); print('set Open archive address in extension/capture.js')
+    cp.write_text(t2, encoding='utf-8'); print('set Open archive address in extension/capture.js')
 
 if a.name or a.email:
-    pp = root / 'web/privacy.html'; t = pp.read_text()
+    pp = root / 'web/privacy.html'; t = pp.read_text(encoding='utf-8')
     t = t.replace('[DATE]', datetime.date.today().strftime('%d %B %Y'))
     if a.name: t = t.replace('[YOUR NAME / ORGANISATION]', a.name)
     if a.email: t = t.replace('[YOUR CONTACT EMAIL]', a.email)
-    pp.write_text(t); print('updated web/privacy.html')
+    pp.write_text(t, encoding='utf-8'); print('updated web/privacy.html')
 print('\nNext: python3 scripts/package.py')
