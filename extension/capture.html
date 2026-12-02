@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Marginalia</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&family=DM+Sans:wght@400;500&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="capture.css">
+</head>
+<body>
+  <div id="app" class="wrap">
+    <header class="hd"><span class="mark">marginalia</span><span class="sub" id="sub"></span></header>
+    <p class="err" id="err" hidden></p>
+    <p class="dupe" id="dupe" hidden></p>
+
+    <textarea id="text" class="passage" rows="5" spellcheck="true"
+      placeholder="Select text on the page, then open Marginalia. You can also paste or type a passage here."></textarea>
+
+    <button type="button" class="chip" id="allow" hidden></button>
+    <button type="button" class="chip" id="pick" hidden title="For pages that block selecting or copying text">Pick text on this page</button>
+    <button type="button" class="chip" id="lastbook" hidden></button>
+
+    <label>In the margin<input id="note" placeholder="Why did this one stay with you? (optional)" autocomplete="off"></label>
+    <label>Tags<input id="tags" list="taglist" placeholder="yearning, grief, beautiful prose" autocomplete="off"></label>
+
+    <details id="more">
+      <summary>Book, collection &amp; details</summary>
+      <div class="grid">
+        <label class="span2">Book<input id="book" list="booklist" placeholder="Title" autocomplete="off"></label>
+        <label class="span2">Author<input id="author" placeholder="Author" autocomplete="off"></label>
+        <label>Chapter<input id="chapter" autocomplete="off"></label>
+        <label>Page<input id="page" autocomplete="off"></label>
+        <label class="span2">Collections<input id="cols" list="collist" placeholder="Lines that wrecked me, Yearning" autocomplete="off"></label>
+      </div>
+    </details>
+
+    <datalist id="booklist"></datalist><datalist id="taglist"></datalist><datalist id="collist"></datalist>
+
+    <div class="btns">
+      <button class="btn" id="save" type="button">Save</button>
+      <button class="btn ghost" id="saveedit" type="button">Save &amp; edit</button>
+      <button class="btn quiet" id="cancel" type="button">Cancel</button>
+    </div>
+
+    <footer class="ft">
+      <button class="lnk" id="open" type="button">Open archive</button>
+      <span id="count"></span>
+      <button class="lnk" id="export" type="button">Export archive</button>
+      <details class="set"><summary>Settings &amp; cloud sync</summary>
+        <label>Archive address<input id="archiveUrl" placeholder="http://localhost:8080" autocomplete="off"></label>
+        <div id="syncOut" hidden>
+          <p class="note" id="syncWho"></p><p class="note" id="syncMsg"></p>
+          <div class="btns"><button class="btn ghost" id="syncNow" type="button">Sync now</button><button class="btn quiet" id="syncOutBtn" type="button">Sign out</button><button class="btn quiet" id="delAcct" type="button">Delete account</button></div>
+        </div>
+        <div id="syncIn" hidden>
+          <button class="btn ghost" id="gBtn" type="button">Continue with Google</button>
+          <form class="sform" id="syncForm">
+            <div id="sCfg"><label>Supabase URL<input id="sUrl" type="url" placeholder="https://xxxx.supabase.co"></label>
+            <label>Anon key<input id="sKey" autocomplete="off"></label></div>
+            <label>Email<input id="sEmail" type="email" required autocomplete="username"></label>
+            <label>Password<input id="sPass" type="password" required minlength="6" autocomplete="current-password"></label>
+            <p class="note" id="sMsg"></p>
+            <div class="btns"><button class="btn ghost" type="submit" value="login">Sign in</button><button class="btn quiet" type="submit" value="create">Create account</button></div>
+            <button class="lnk" id="forgot" type="button">Forgot password?</button>
+          </form>
+        </div>
+        <p class="note">Captures save on this device first, always.</p>
+      </details>
+    </footer>
+  </div>
+  <div id="done" class="done" hidden><span>Filed away.</span></div>
+  <script type="module" src="capture.js"></script>
+</body>
+</html>

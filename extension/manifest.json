@@ -1,0 +1,56 @@
+{
+  "manifest_version": 3,
+  "name": "Marginalia",
+  "version": "0.1.0",
+  "description": "Save the passages you select on any page into your personal literary archive. Nothing is read until you select it and choose to save.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Save to Marginalia",
+    "default_popup": "capture.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "permissions": [
+    "contextMenus",
+    "activeTab",
+    "scripting",
+    "storage",
+    "alarms",
+    "identity"
+  ],
+  "commands": {
+    "save-selection": {
+      "suggested_key": {
+        "default": "Alt+Shift+S"
+      },
+      "description": "Quick-save the selected passage"
+    },
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+M"
+      },
+      "description": "Open the Marginalia capture popup"
+    },
+    "pick-text": {
+      "suggested_key": {
+        "default": "Alt+Shift+P"
+      },
+      "description": "Pick text on a page that blocks selection"
+    }
+  },
+  "optional_host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ]
+}

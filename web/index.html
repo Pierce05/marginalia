@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Marginalia — for the things you don’t want to forget you read</title>
+  <meta name="description" content="A personal literary archive of the passages you keep.">
+  <meta name="theme-color" content="#F4EEE5">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23713B45'/%3E%3Cpath d='M8 11h11M8 16h9M8 21h11' stroke='%23F4EEE5' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M23 7v18' stroke='%23B76E79' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <a class="mark" href="#/" aria-label="Marginalia — home">marginalia<small>the things I read, the things I keep</small></a>
+    <nav aria-label="Primary">
+      <a href="#/" data-nav="home">Archive</a>
+      <a href="#/library" data-nav="library">Library</a>
+      <a href="#/collections" data-nav="collections">Collections</a>
+      <a href="#/passages" data-nav="passages">All passages</a>
+    </nav>
+    <form class="topsearch" id="topsearch" role="search">
+      <input id="q-top" type="search" placeholder="Search…" aria-label="Search your archive" autocomplete="off">
+      <kbd aria-hidden="true">/</kbd>
+    </form>
+    <a class="newlink" href="#/new">+ Add</a>
+  </header>
+  <div class="rule" aria-hidden="true"></div>
+
+  <main id="main" class="view" tabindex="-1"></main>
+
+  <footer class="foot">
+    <span>Marginalia · a private commonplace book <span id="syncstat" aria-live="polite"></span></span>
+    <span><a href="#/random">Open a random page</a> · <a href="#/settings">Import &amp; export</a> · <a href="privacy.html">Privacy</a></span>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <dialog id="dlg"></dialog>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
