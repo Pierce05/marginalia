@@ -10,7 +10,7 @@ if (fullMode) document.body.classList.add('win');
 
 let tab = null;
 let existing = null;
-const DEFAULT_ARCHIVE = 'http://localhost:8080'; // TODO before publishing: your hosted site, e.g. 'https://yourname.netlify.app'
+const DEFAULT_ARCHIVE = 'https://try-marginalia.netlify.app';
 const fmt = (d) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 const split = (s) => s.split(',').map((x) => x.trim()).filter(Boolean);
 const showErr = (msg) => { $('err').textContent = msg; $('err').hidden = !msg; };
